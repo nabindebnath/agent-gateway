@@ -1,0 +1,13 @@
+{
+  "agent": {
+    "authz": {
+      "plan_is_registered": {
+        "12345": true
+      },
+      "allow_actor": {
+        "sre-bot": {"dev":true, "prod":true},
+        "deploy-bot": {"dev":true}
+      }
+    }
+  }
+}

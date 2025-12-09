@@ -1,0 +1,23 @@
+version: '3'
+services:
+  redis:
+    image: redis:alpine
+    ports:
+      - "6379:6379"
+
+  opa:
+    image: openpolicyagent/opa:0.58.0
+    ports:
+      - "8181:8181"
+    command:
+      - "run"
+      - "--server"
+      - "--addr=0.0.0.0:8181"
+      - "--log-level=info"
+      - "/policies"        # Load all policies in this directory
+      - "/data.json"       # <--- THIS LOADS THE REGISTERED HASHES
+    volumes:
+      - ./policies:/policies
+      - ./data.json:/data.json
+    depends_on:
+      - redis
